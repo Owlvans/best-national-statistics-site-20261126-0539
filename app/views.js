@@ -3,11 +3,24 @@ window.NDViews = (function () {
   var D = window.ND, C = window.NDCharts;
 
   function srcLine(item) { return '<span class="src">' + item.source + ' · ' + item.year + '</span>'; }
+  // Sparklines only where the series already exists in data.js — no invented data.
+  var cardSeries = {
+    'Population': D.populationTrend, 'GDP (current US$)': D.gdpTrend, 'GDP growth': D.growthTrend,
+    'Inflation': D.inflationTrend, 'Poverty rate': D.povertyTrend, 'Open unemployment': D.unemploymentTrend
+  };
   function card(item) {
+    var series = cardSeries[item.label];
+    var spark = series ? C.sparkline(series) : '';
     return '<article class="card"><h3>' + item.label + '</h3><p class="big">' + item.value + '</p>' +
-      '<p class="note">' + item.note + '</p>' + srcLine(item) + '</article>';
+      '<p class="note">' + item.note + '</p>' + srcLine(item) + spark + '</article>';
   }
+  var annotations = {
+    'GDP, current US$ billions': { x: '2020', text: 'COVID-19 dip' },
+    'Real GDP growth, % year on year': { x: '2020', text: 'COVID-19 contraction' }
+  };
   function chartBlock(series, opts) {
+    opts = opts || {};
+    if (!opts.annotation && annotations[series.title]) opts.annotation = annotations[series.title];
     return '<section class="panel"><h3>' + series.title + '</h3>' + C.lineChart(series, opts) +
       '<p class="src">Source: ' + series.source + '</p></section>';
   }
