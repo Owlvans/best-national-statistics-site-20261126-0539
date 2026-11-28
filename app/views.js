@@ -16,7 +16,7 @@ window.NDViews = (function () {
     var cards = D.headline.map(card).join('');
     return '<section class="hero"><p class="kicker">Indonesia · Official figures, plainly presented</p>' +
       '<h2>Indonesia in Numbers</h2>' +
-      '<p class="lede">284.4 million people, the world’s fourth-largest population, one economy growing at about 5% a year. Every figure on this site names its source and year.</p></section>' +
+      '<p class="lede">284.4 million people, the world\u2019s fourth-largest population, one economy growing at about 5% a year. Every figure on this site names its source and year.</p></section>' +
       '<section class="grid" aria-label="Headline indicators">' + cards + '</section>' +
       chartBlock(D.populationTrend, { zero: false }) +
       '<section class="panel glance"><h3>At a glance</h3><p>Population <strong>284.4 million</strong> (BPS, 2025) · Urban share <strong>58.6%</strong> (BPS, 2024) · Exports <strong>US$ 264.7 bn</strong> vs imports <strong>US$ 233.7 bn</strong> (BPS, 2024) · Poverty down from <strong>10.14%</strong> (2021) to <strong>8.47%</strong> (2025, BPS).</p>' +
@@ -36,7 +36,7 @@ window.NDViews = (function () {
 
   function economyPage() {
     return '<h2 class="page-title">Economy</h2>' +
-      '<p class="lede">GDP of about US$ 1.40 trillion in 2024 (World Bank) makes Indonesia Southeast Asia’s largest economy.</p>' +
+      '<p class="lede">GDP of about US$ 1.40 trillion in 2024 (World Bank) makes Indonesia Southeast Asia\u2019s largest economy.</p>' +
       chartBlock(D.gdpTrend, {}) + chartBlock(D.growthTrend, {}) + chartBlock(D.inflationTrend, {}) +
       '<section class="panel"><h3>GDP by sector, % share (BPS, 2024, approx.)</h3>' + C.barChart(D.sectors, { color: '#d9901f' }) +
       '<p class="src">Source: BPS national accounts, 2024.</p></section>' +
