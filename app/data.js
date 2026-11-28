@@ -7,7 +7,7 @@ window.ND = (function () {
     { label: 'GDP (current US$)', value: 'US$ 1.40 trillion', note: 'approx.', source: 'World Bank', year: 2024 },
     { label: 'GDP growth', value: '5.03%', note: 'year on year', source: 'BPS', year: 2024 },
     { label: 'Inflation', value: '2.86%', note: 'year on year, October', source: 'BPS', year: 2025 },
-    { label: 'Poverty rate', value: '8.47%', note: 'March, 24.06 million people', source: 'BPS', year: 2025 },
+    { label: 'Poverty rate', value: '8.47%', note: 'March, 23.85 million people', source: 'BPS', year: 2025 },
     { label: 'Open unemployment', value: '4.76%', note: 'February, of labour force', source: 'BPS', year: 2025 },
     { label: 'Life expectancy', value: '73.9 years', note: 'at birth', source: 'BPS', year: 2023 },
     { label: 'Human Development Index', value: '75.02', note: 'scale 0-100, high category', source: 'BPS', year: 2024 }
